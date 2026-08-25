@@ -1,0 +1,26 @@
+{
+  "name": "wexa-aml-detector",
+  "version": "1.0.0",
+  "description": "FinTech AML & synthetic identity detector on CognoDB (openCypher) \u2014 Wexa AI take-home assignment",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "start": "NODE_ENV=production node server.js",
+    "dev": "NODE_ENV=development node server.js",
+    "db:smoke": "node scripts/db_smoke.js",
+    "db:constraints": "node scripts/setup_constraints.js",
+    "db:seed": "node scripts/seed_aml.js --fresh",
+    "dev:fe": "npm run dev --prefix frontend"
+  },
+  "author": "Abdulrahman Mustapha",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
+    "morgan": "^1.11.0",
+    "neo4j-driver": "^6.2.0"
+  }
+}
