@@ -255,7 +255,7 @@ const detectStructuring = async (
     WHERE t.amount < $reportingThreshold
       AND t.timestamp > datetime() - duration({days: $windowDays})
     WITH t ORDER BY t.timestamp DESC
-    WITH collect({txId: t.txId, amount: t.amount, timestamp: toString(t.timestamp)}) AS transfers
+    WITH collect({txId: t.txId, amount: t.amount, timestamp: t.timestamp}) AS transfers
     RETURN size(transfers) AS smallTransfers,
            reduce(total = 0.0, x IN transfers | total + x.amount) AS totalMoved,
            transfers`,
@@ -272,7 +272,7 @@ const detectStructuring = async (
     structured: smallTransfers >= minTransfers,
     smallTransfers,
     totalMoved: row.get("totalMoved"),
-    transfers: row.get("transfers"),
+    transfers: temporalToIso(row.get("transfers")),
   };
 };
 
